@@ -1,0 +1,16 @@
+---
+- name: Instalar y configurar Apache
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Actualizar apt
+      apt:
+        update_cache: yes
+    - name: Instalar apache2
+      apt:
+        name: apache2
+        state: present
+    - name: Iniciar servicio
+      service:
+        name: apache2
+        state: started
